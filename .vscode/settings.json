@@ -1,0 +1,30 @@
+{
+  "latex-workshop.latex.outDir": "build",
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk-full",
+      "command": "sh",
+      "args": [
+        "-c",
+        "latexmk -pdf -interaction=nonstopmode -f -output-directory=build cv-llt-full.tex && cp build/cv-llt-full.pdf out/cv-llt-full.pdf"
+      ]
+    },
+    {
+      "name": "latexmk-hidden",
+      "command": "sh",
+      "args": [
+        "-c",
+        "latexmk -pdf -interaction=nonstopmode -f -output-directory=build cv-llt-hidden.tex && cp build/cv-llt-hidden.pdf out/cv-llt-hidden.pdf"
+      ]
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "Build full + hidden",
+      "tools": [
+        "latexmk-full",
+        "latexmk-hidden"
+      ]
+    }
+  ]
+}

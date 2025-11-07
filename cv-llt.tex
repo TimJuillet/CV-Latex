@@ -1,0 +1,173 @@
+\documentclass[a4paper,skipsamekey,11pt,english]{curve}
+
+% Default biblatex style used for the publication list is APA6. If you wish to use a different style or pass other options to biblatex you can change them here. 
+\PassOptionsToPackage{style=ieee,sorting=yearmonth,uniquename=init,defernumbers=true}{biblatex}
+
+% Most commands and style definitions are in settings.sty.
+\usepackage{settings}
+\usepackage{graphicx}
+\usepackage[absolute]{textpos}
+\usepackage{svg}
+
+\setlength{\TPHorizModule}{1mm}
+\setlength{\TPVertModule}{1mm}
+
+% If you need to further customise your biblatex setup e.g. with \DeclareFieldFormat etc please add them here AFTER loading settings.sty. For example, to remove the default "[Online] Available:" prefix before URLs when using the IEEE style:
+\DefineBibliographyStrings{english}{url={\textsc{url}}}
+
+\DeclareSortingTemplate{yearmonth}{
+  % D'abord par année (du plus ancien au plus récent)
+  \sort[direction=descending]{
+    \field{year}
+  }
+  % Ensuite par mois
+  \sort[direction=descending]{
+    \field{month}
+  }
+  % Puis par nom d'auteur
+  \sort{
+    \field{author}
+  }
+  % Et enfin par titre
+  \sort{
+    \field{title}
+  }
+}
+
+\newif\ifhidephone
+
+\ifdefined\hidephone
+  \ifnum\hidephone=1
+    \hidephonetrue
+  \else
+    \hidephonefalse
+  \fi
+\else
+  \hidephonefalse
+\fi
+
+
+
+%% Only needed if you want a Publication List
+\addbibresource{projects.bib}
+
+%% Specify your last name(s) and first name(s) (as given in the .bib) to automatically bold your own name in the publications list. 
+%% One caveat: You need to write \bibnamedelima where there's a space in your name for this to work properly; or write \bibnamedelimi if you use initials in the .bib
+\mynames{Juillet\bibnamedelima Timoth\'{e}e}
+
+%% You can specify multiple names like this, especially if you have changed your name or if you need to highlight multiple authors. See items 6–9 in the example "Journal Articles" output.
+%%\mynames{Lim/Lian\bibnamedelima Tze,
+%%  Wong/Lian\bibnamedelima Tze,
+%%  Lim/Tracy,
+%%  Lim/L.\bibnamedelimi T.}
+
+%% MAKE SURE THERE IS NO SPACE AFTER THE FINAL NAME IN YOUR \mynames LIST
+% Change the fonts if you want
+\ifxetexorluatex % If you're using XeLaTeX or LuaLaTeX
+  \usepackage{fontspec} 
+  %% You can use \setmainfont etc; I'm just using these font packages here because they provide OpenType fonts for use by XeLaTeX/LuaLaTeX anyway
+  \usepackage[p,osf,swashQ]{cochineal}
+  \usepackage[medium,bold]{cabin}
+  \usepackage[varqu,varl,scale=0.9]{zi4}
+\else % If you're using pdfLaTeX or latex
+  \usepackage[T1]{fontenc}
+  \usepackage[p,osf,swashQ]{cochineal}
+  \usepackage{cabin}
+  \usepackage[varqu,varl,scale=0.9]{zi4}
+\fi
+
+% Change the page margins if you want
+\geometry{left=1.5cm,right=1.5cm,top=1.2cm,bottom=1.2cm}
+
+% Change the colours if you want
+% \definecolor{SwishLineColour}{HTML}{00FFFF}
+% \definecolor{MarkerColour}{HTML}{0000CC}
+
+% Change the item prefix marker if you want
+% \prefixmarker{$\diamond$}
+
+%% Photo is only shown if "fullonly" is included
+\includecomment{fullonly}
+% \excludecomment{fullonly}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\leftheader{%
+  {\LARGE\bfseries\sffamily\color{TitleNameColour} Timoth\'{e}e Juillet}
+
+  \makefield{\faEnvelope[regular]}{\href{mailto:timotheejuillet@gmail.com}{\texttt{timotheejuillet@gmail.com}}}
+  % fontawesome5 doesn't have the X icon so we use
+  % the simpleicons package here instead; but some 
+  % font size adjustment might be needed
+  \makefield{{\scriptsize\simpleicon{github}}}{\!\href{https://github.com/TimJuillet}{\texttt{@TimJuillet}}}
+  \makefield{\faLinkedin}
+  {\href{https://linkedin.com/in/timoth\%C3\%A9e-juillet-75a13b228/}{\texttt{timoth\'ee-juillet}}}
+
+  %% Next line
+\makefield{\faPhone[regular]}{
+  \ifhidephone
+    \texttt{available upon request}
+  \else
+    \href{tel:+33781681123}{\texttt{+33 7 81 68 11 23}}
+  \fi
+}
+  \makefield{\faMapMarker*}{Le Cannet, France}
+  \makefield{\faCertificate}{TOEIC: 965/990}
+  % You can use a tabular here if you want to line up the fields.
+  \\\\
+  % Shorter description that won't overlap with the photo
+  \begin{minipage}{0.72\textwidth}
+    Computer Science Engineer graduated from Polytech Nice-Sophia, specialized in artificial intelligence and data engineering. Seeking opportunities in AI/ML, LLM, GenAI, MLOps, and DevOps. Strong background in full-stack development with AI specialization, passionate about developing innovative solutions combining software engineering and machine learning.
+  \end{minipage}
+}
+
+\rightheader{~}
+\begin{fullonly}
+% Disable the curve photo system and use manual positioning
+\renewcommand{\photo}[2][r]{} % Disable the default photo command
+\renewcommand{\photoscale}[1]{} % Disable the default photoscale command
+\end{fullonly}
+
+% Add photo with border using precise positioning
+\newcommand{\addPhotoWithBorder}{%
+  \begin{textblock}{8}(160, 12) % Position further right to avoid text overlap
+    \begin{tikzpicture}
+      \begin{scope}
+        \clip (0,0) rectangle (3.2cm,4cm); % Define clipping area (portrait format)
+        \node[anchor=north west, inner sep=0pt] at (0,4cm) {\includegraphics[width=3.8cm]{Timothee.png}}; % Slightly wider to crop sides
+      \end{scope}
+      \draw[PhotoBorderColour, line width=2pt] (0,0) rectangle (3.2cm,4cm);
+    \end{tikzpicture}%
+  \end{textblock}
+}
+
+\title{Curriculum Vitae}
+
+\begin{document}
+\color{TextColour}
+% Add top blue bar using textpos (independent positioning)
+%\begin{textblock}{210}(0, 0) % Full width bar at the very top
+%  \textcolor{SwishLineColour}{\rule{210mm}{3mm}} % Blue bar, 8mm height
+%\end{textblock}
+\makeheaders[c]
+\addPhotoWithBorder % Add the photo with border in the correct position
+
+
+\makerubric{employment}
+\makerubric{education}
+
+\makerubric{skills}
+
+% If you're not a researcher nor an academic, you probably don't have any publications; delete this line.
+%% Sometimes when a section can't be nicely modelled with the \entry[]... mechanism; hack our own and use \input NOT \makerubric
+%\input{publications}
+
+\input{projects}
+
+\makerubric{misc}
+
+%\makerubric{referee}
+% \input{referee-full}
+
+\end{document}
